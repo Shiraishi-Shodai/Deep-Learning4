@@ -74,10 +74,10 @@ class GridWorld:
         self.agent_state = next_state
         return next_state, reward, done
     
-    def render_V(self, v=None, policy=None, print_value=True):
+    def render_V(self, v=None, policy=None, print_value=True, filename=""):
         renderer = render_helper.Renderer(self.reward_map, self.goal_state,
                                           self.wall_state)
-        renderer.render_v(v, policy, print_value)
+        renderer.render_v(v, policy, print_value, filename)
 
     def render_Q(self, q=None, policy=None, print_value=True):
         renderer = render_helper.Renderer(self.reward_map, self.goal_state,

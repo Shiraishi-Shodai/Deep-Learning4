@@ -27,7 +27,7 @@ class Renderer:
         ax.set_ylim(0, self.ys)
         ax.grid(True)
 
-    def render_v(self, v=None, policy=None, print_value=True):
+    def render_v(self, v=None, policy=None, print_value=True, filename=""):
         self.set_figure()
 
         ys, xs = self.ys, self.xs
@@ -85,7 +85,11 @@ class Renderer:
 
                 if state == self.wall_state:
                     ax.add_patch(plt.Rectangle((x,ys-y-1), 1, 1, fc=(0.4, 0.4, 0.4, 1.)))
-        plt.show()
+        
+        if filename != "":
+            plt.savefig(filename)
+        else:
+            plt.show()
 
     def render_q(self, q, show_greedy_policy=True):
         self.set_figure()
