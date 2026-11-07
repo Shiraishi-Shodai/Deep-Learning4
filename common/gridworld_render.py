@@ -91,7 +91,7 @@ class Renderer:
         else:
             plt.show()
 
-    def render_q(self, q, show_greedy_policy=True):
+    def render_q(self, q, show_greedy_policy=True, filename=""):
         self.set_figure()
 
         ys, xs = self.ys, self.xs
@@ -151,7 +151,11 @@ class Renderer:
 
                         offset= offset_map[action]
                         ax.text(tx+offset[0], ty+offset[1], "{:12.2f}".format(tq))
-        plt.show()
+        # plt.show()  
+        if filename != "":
+            plt.savefig(filename)
+        else:
+            plt.show()
 
         if show_greedy_policy:
             policy = {}

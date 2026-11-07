@@ -57,7 +57,7 @@ for episode in range(episodes):
         
         state = next_state
 
-env.render_V(agent.V)
+env.render_V(agent.V, filename="monte_carlo_policy_eval.png")
 # memory = []
 # data1 = ((0, 0), 0, 1)
 # data2 = ((0, 1), 3, 2)

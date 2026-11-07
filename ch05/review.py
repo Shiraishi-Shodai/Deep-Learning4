@@ -7,6 +7,7 @@ def eval_onestop(pi, V, env, gamma=0.9):
     for state in env.states():
         if state == env.goal_state:
             V[state] = 0
+            continue
         
         action_probs = pi[state]
         new_V = 0
@@ -120,8 +121,8 @@ if __name__ == "__main__":
     pi = defaultdict(lambda: {0: 0.25, 1: 0.25, 2: 0.25, 3:0.25})
     env = GridWorld()
     gamma = 0.9
-    policy_eval(pi, V, env, gamma)
-    env.render_V(V, pi, filename="dynamic_policy_eval.png")
+    V = policy_eval(pi, V, env, gamma)
+    env.render_V(V, filename="dynamic_policy_eval.png")
     
     # 方策反復法
     # env = GridWorld()

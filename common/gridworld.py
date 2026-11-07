@@ -79,7 +79,7 @@ class GridWorld:
                                           self.wall_state)
         renderer.render_v(v, policy, print_value, filename)
 
-    def render_Q(self, q=None, policy=None, print_value=True):
+    def render_Q(self, q=None, show_greedy_policy=True, filename=""):
         renderer = render_helper.Renderer(self.reward_map, self.goal_state,
                                           self.wall_state)
-        renderer.render_q(q, policy, print_value)
+        renderer.render_q(q, show_greedy_policy, filename)
