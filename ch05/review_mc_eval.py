@@ -41,7 +41,6 @@ if __name__ == "__main__":
     env = GridWorld()
     agent = RandomMcAgent(gamma)
     
-
     for episode in range(episodes):
         state = env.reset()
         agent.reset()

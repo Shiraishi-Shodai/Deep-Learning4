@@ -1,8 +1,12 @@
-text = "あ"
+from collections import deque
 
-# Shift_JISに変換
-encoded = text.encode("shift_jis")
+memory = deque(maxlen=2)
+memory.append(10)
+memory.append(20)
+memory.append(30)
+memory.append(40)
+memory.append(50)
 
-print(encoded.hex(" "))
-print(f"1バイト目: {encoded[0]:#04x}")
-print(f"2バイト目: {encoded[1]:#04x}")
+# memory.popleft()
+# memory.popleft()
+print(memory, type(memory))
