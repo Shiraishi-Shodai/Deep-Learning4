@@ -84,7 +84,7 @@ for episode in range(episodes):
         total_loss += loss
         cnt += 1
         state = next_state
-        
+
     average_loss = total_loss / cnt
     loss_history.append(average_loss)
 
