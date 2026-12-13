@@ -1,12 +1,4 @@
-from collections import deque
+import torch
 
-memory = deque(maxlen=2)
-memory.append(10)
-memory.append(20)
-memory.append(30)
-memory.append(40)
-memory.append(50)
-
-# memory.popleft()
-# memory.popleft()
-print(memory, type(memory))
+a = torch.arange(10).reshape(2, -1)
+print(a.max(dim=1).values)
