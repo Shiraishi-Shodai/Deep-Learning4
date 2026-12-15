@@ -37,7 +37,7 @@ class QNet(nn.Module):
 class QLearningAgent:
     def __init__(self, qnet_dims, device):
         self.gamma = 0.9
-        self.lr = 0.01
+        self.lr = 0.03
         self.epsilon = 0.1
         self.action_size = 4
         self.device = device
